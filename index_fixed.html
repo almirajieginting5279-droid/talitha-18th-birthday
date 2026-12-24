@@ -47,8 +47,14 @@ a {
     text-decoration: none;
 }
 
-button {
-    cursor: pointer;
+/* OPENING CHECKBOX */
+
+#open-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
 }
 
 /* OPENING */
@@ -65,7 +71,9 @@ button {
     transition: opacity .8s ease, visibility .8s ease;
 }
 
-#opening.hide {
+/* THIS HIDES THE OPENING AFTER CHECKBOX IS CLICKED */
+
+#open-toggle:checked ~ #opening {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -133,12 +141,14 @@ button {
 }
 
 .open-btn {
+    display: inline-block;
     background: var(--dark);
     color: white;
     border: none;
     padding: 20px 35px;
     letter-spacing: 2px;
     font-size: 11px;
+    cursor: pointer;
     transition: .3s;
 }
 
@@ -471,7 +481,7 @@ footer p {
     line-height: 2;
 }
 
-/* DECORATION */
+/* FLOATING HEARTS */
 
 .floating-heart {
     position: fixed;
@@ -564,19 +574,6 @@ footer p {
     }
 }
 
-/* SAFETY: keep the document scrollable after the intro is dismissed */
-html, body {
-    min-height: 100%;
-    overflow-x: hidden;
-    overflow-y: auto !important;
-}
-
-#opening.hide {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
 @media (max-width: 390px) {
     .gallery {
         grid-template-columns: 1fr;
@@ -590,27 +587,23 @@ html, body {
     .nav-links {
         gap: 10px;
     }
-}
-html {
-    overflow-y: auto !important;
-    scroll-behavior: smooth;
-}
 
-body {
-    overflow-x: hidden;
-    overflow-y: auto !important;
-}
+    .opening-content h1 {
+        font-size: 38px;
+    }
 
-#opening.hide {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
+    .envelope {
+        width: 250px;
+        height: 175px;
+    }
 }
 </style>
-
 </head>
 
 <body>
+
+<!-- CHECKBOX CONTROLS THE OPENING -->
+<input type="checkbox" id="open-toggle">
 
 <!-- OPENING ENVELOPE -->
 
@@ -632,13 +625,12 @@ body {
             just to celebrate you.
         </p>
 
-        <button class="open-btn" onclick="openLetter()">
+        <label for="open-toggle" class="open-btn">
             OPEN YOUR LITTLE GIFT ♡
-        </button>
+        </label>
 
     </div>
 </div>
-
 
 <!-- NAVIGATION -->
 
@@ -653,7 +645,6 @@ body {
         <a href="#letter">LETTER</a>
     </div>
 </nav>
-
 
 <!-- HOME -->
 
@@ -685,7 +676,6 @@ body {
     </div>
 
 </section>
-
 
 <!-- MEMORIES -->
 
@@ -742,7 +732,6 @@ body {
 
 </section>
 
-
 <!-- 18 THINGS -->
 
 <section id="things">
@@ -780,7 +769,6 @@ body {
     </div>
 
 </section>
-
 
 <!-- BILLY SECTION -->
 
@@ -848,7 +836,6 @@ body {
     </div>
 
 </section>
-
 
 <!-- LETTER -->
 
@@ -927,7 +914,6 @@ body {
 
 </section>
 
-
 <!-- FOOTER -->
 
 <footer>
@@ -950,39 +936,9 @@ body {
 
 </footer>
 
+<!-- JAVASCRIPT: FLOATING HEARTS -->
 
 <script>
-
-// OPEN THE ENVELOPE
-
-window.openLetter = function () {
-    const opening = document.getElementById("opening");
-
-    if (!opening) return;
-
-    // Immediately let the page scroll, then fade out the cover.
-    document.documentElement.style.overflowY = "auto";
-    document.body.style.overflowY = "auto";
-    opening.classList.add("hide");
-
-    // Remove the cover from the page after its fade animation.
-    window.setTimeout(function () {
-        opening.style.display = "none";
-        opening.setAttribute("aria-hidden", "true");
-        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-    }, 850);
-};
-
-// Also bind the button in JavaScript as a backup to its inline onclick.
-document.addEventListener("DOMContentLoaded", function () {
-    const openButton = document.querySelector(".open-btn");
-    if (openButton) {
-        openButton.addEventListener("click", window.openLetter);
-    }
-});
-
-
-// FLOATING HEARTS
 
 function createHeart() {
     const heart = document.createElement("div");
@@ -1001,11 +957,8 @@ function createHeart() {
     }, 6000);
 }
 
-
-// HEART EFFECT WHEN CLICKING THE PAGE
-
 document.addEventListener("click", function(event) {
-    if (event.target.closest("button")) {
+    if (event.target.closest(".open-btn")) {
         for (let i = 0; i < 5; i++) {
             setTimeout(createHeart, i * 100);
         }
