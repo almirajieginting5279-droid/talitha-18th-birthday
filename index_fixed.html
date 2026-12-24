@@ -1,0 +1,971 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Talitha ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --paper: #f4e8d8;
+    --cream: #fffdf6;
+    --dark: #49372d;
+    --brown: #a9795d;
+    --red: #a75f55;
+    --muted: #9b8875;
+    --line: #ddcbb5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background: var(--paper);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+button, a {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* OPENING CHECKBOX */
+
+#open-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* OPENING */
+
+#opening {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #e8d9c3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+/* THIS HIDES THE OPENING AFTER CHECKBOX IS CLICKED */
+
+#open-toggle:checked ~ #opening {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.opening-content {
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+}
+
+.opening-small {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.envelope {
+    width: 290px;
+    height: 205px;
+    background: #b58a6e;
+    margin: 0 auto 50px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 18px 35px #775b4430;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #c8a184;
+    clip-path: polygon(0 0, 50% 57%, 100% 0);
+}
+
+.seal {
+    position: absolute;
+    top: 40%;
+    z-index: 2;
+    background: var(--red);
+    color: white;
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+}
+
+.opening-content h1 {
+    font: italic 46px 'Playfair Display', serif;
+    margin-bottom: 22px;
+}
+
+.opening-content p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.open-btn {
+    display: inline-block;
+    background: var(--dark);
+    color: white;
+    border: none;
+    padding: 20px 35px;
+    letter-spacing: 2px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.open-btn:hover {
+    background: var(--red);
+    transform: translateY(-3px);
+}
+
+/* NAVIGATION */
+
+nav {
+    min-height: 68px;
+    padding: 15px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    background: #f4e8d8ed;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    gap: 15px;
+}
+
+.logo {
+    font: italic 27px 'Playfair Display', serif;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #806d5b;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--red);
+}
+
+/* GENERAL */
+
+section {
+    padding: 100px 8%;
+    scroll-margin-top: 75px;
+}
+
+.section-label {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    text-align: center;
+    font: italic 43px 'Playfair Display', serif;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    text-align: center;
+    max-width: 550px;
+    margin: 0 auto 55px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.divider {
+    width: 65px;
+    height: 1px;
+    background: var(--red);
+    margin: 25px auto;
+}
+
+/* HOME */
+
+#home {
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 40%, #fff9ed, #f4ead8 70%);
+}
+
+.hero-stamp {
+    width: 85px;
+    height: 85px;
+    border: 1px solid var(--brown);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font: italic 32px 'Playfair Display', serif;
+    margin-bottom: 30px;
+}
+
+.hero-small {
+    letter-spacing: 4px;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.hero-title {
+    font: italic clamp(42px, 7vw, 75px) 'Playfair Display', serif;
+    margin-bottom: 20px;
+}
+
+.hero-text {
+    max-width: 520px;
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+}
+
+.hero-date {
+    margin-top: 35px;
+    font: 22px 'Caveat', cursive;
+    color: var(--red);
+}
+
+/* MEMORIES */
+
+#memories {
+    background: #eadcc8;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 45px 35px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.polaroid {
+    background: var(--cream);
+    padding: 13px 13px 15px;
+    position: relative;
+    box-shadow: 0 8px 22px #71563b18;
+    transition: transform .3s;
+}
+
+.polaroid:nth-child(odd) {
+    transform: rotate(-2deg);
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) translateY(-8px);
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    background: #e9dac5;
+}
+
+.tape {
+    position: absolute;
+    top: -13px;
+    left: 40%;
+    width: 75px;
+    height: 25px;
+    background: #cda98b88;
+    transform: rotate(-5deg);
+    z-index: 2;
+}
+
+.caption {
+    font: 24px 'Caveat', cursive;
+    text-align: center;
+    padding-top: 10px;
+    color: #80634f;
+}
+
+/* 18 THINGS */
+
+#things {
+    background: var(--paper);
+}
+
+.things-grid {
+    max-width: 900px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.thing {
+    background: #fffaf1;
+    border: 1px solid var(--line);
+    padding: 24px 17px;
+    text-align: center;
+    min-height: 125px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.thing span {
+    font: 27px 'Playfair Display', serif;
+    color: var(--red);
+}
+
+.thing p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* BILLY */
+
+#billy {
+    background: #dfc9b2;
+}
+
+.billy-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 45px 35px;
+    background: #fffaf1;
+    border: 1px solid #d2b89f;
+    text-align: center;
+    box-shadow: 8px 8px 0 #b58c6d55;
+}
+
+.billy-card h3 {
+    font: italic 32px 'Playfair Display', serif;
+    margin-bottom: 20px;
+}
+
+.billy-card p {
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.billy-joke {
+    color: var(--red);
+    font: 22px 'Caveat', cursive;
+}
+
+.poem {
+    margin-top: 35px;
+    padding: 25px;
+    background: #f3e6d5;
+    font: 23px/1.8 'Caveat', cursive;
+}
+
+/* LETTER */
+
+#letter {
+    background: #f7eee1;
+}
+
+.letter-paper {
+    max-width: 720px;
+    margin: auto;
+    padding: 55px 50px;
+    background: #fffdf6;
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 35px #71563b12;
+    position: relative;
+}
+
+.letter-paper::before {
+    content: "♡";
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    font-size: 28px;
+    color: var(--red);
+}
+
+.letter-paper h3 {
+    font: italic 34px 'Playfair Display', serif;
+    margin-bottom: 25px;
+}
+
+.letter-paper p {
+    font-size: 14px;
+    line-height: 2.1;
+    color: #786757;
+    margin-bottom: 20px;
+}
+
+.signature {
+    font: 28px 'Caveat', cursive;
+    color: var(--red);
+    text-align: right;
+    margin-top: 30px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: #f6e8d8;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+footer h2 {
+    font: italic 32px 'Playfair Display', serif;
+    margin-bottom: 15px;
+}
+
+footer p {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #cbb8a5;
+    line-height: 2;
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    z-index: 999;
+    pointer-events: none;
+    animation: floatUp 4s linear forwards;
+    color: var(--red);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+    nav {
+        flex-direction: column;
+        gap: 12px;
+        padding: 13px 8px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    #home {
+        min-height: 580px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 17px;
+    }
+
+    .polaroid {
+        padding: 8px 8px 12px;
+    }
+
+    .polaroid img {
+        height: 190px;
+    }
+
+    .caption {
+        font-size: 20px;
+    }
+
+    .things-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .thing {
+        padding: 17px 10px;
+        min-height: 115px;
+    }
+
+    .section-title {
+        font-size: 35px;
+    }
+
+    .letter-paper {
+        padding: 40px 25px;
+    }
+
+    .letter-paper h3 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 390px) {
+    .gallery {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+    }
+
+    .polaroid img {
+        height: 270px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .opening-content h1 {
+        font-size: 38px;
+    }
+
+    .envelope {
+        width: 250px;
+        height: 175px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CHECKBOX CONTROLS THE OPENING -->
+<input type="checkbox" id="open-toggle">
+
+<!-- OPENING ENVELOPE -->
+
+<div id="opening">
+    <div class="opening-content">
+
+        <div class="opening-small">
+            A LITTLE SOMETHING FOR SOMEONE SPECIAL
+        </div>
+
+        <div class="envelope">
+            <div class="seal">T</div>
+        </div>
+
+        <h1>Dear Talitha,</h1>
+
+        <p>
+            Someone made a little corner of the internet
+            just to celebrate you.
+        </p>
+
+        <label for="open-toggle" class="open-btn">
+            OPEN YOUR LITTLE GIFT ♡
+        </label>
+
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#home" class="logo">For Talitha ♡</a>
+
+    <div class="nav-links">
+        <a href="#home">HOME</a>
+        <a href="#memories">MEMORIES</a>
+        <a href="#things">18 THINGS</a>
+        <a href="#billy">BILLY?!</a>
+        <a href="#letter">LETTER</a>
+    </div>
+</nav>
+
+<!-- HOME -->
+
+<section id="home">
+
+    <div class="hero-stamp">18</div>
+
+    <p class="hero-small">
+        A NEW CHAPTER, A NEW LITTLE ADVENTURE
+    </p>
+
+    <h1 class="hero-title">
+        Happy 18th Birthday,<br>
+        Talitha ♡
+    </h1>
+
+    <div class="divider"></div>
+
+    <p class="hero-text">
+        To Talitha Adiba Raina, the girl who deserves
+        all the beautiful things this world has to offer.
+        Here's to eighteen years of memories, laughter,
+        unexpected adventures, and everything still waiting
+        for you.
+    </p>
+
+    <div class="hero-date">
+        Chapter 18 begins now ✧
+    </div>
+
+</section>
+
+<!-- MEMORIES -->
+
+<section id="memories">
+
+    <p class="section-label">Little pieces of our story</p>
+
+    <h2 class="section-title">The Memory Album</h2>
+
+    <p class="section-description">
+        Six little photographs, countless little stories.
+        Some moments are too precious to be forgotten.
+    </p>
+
+    <div class="gallery">
+
+        <div class="polaroid">
+            <div class="tape"></div>
+            <img src="images/foto1.jpeg" alt="Memory 1">
+            <div class="caption">a favorite day ♡</div>
+        </div>
+
+        <div class="polaroid">
+            <div class="tape"></div>
+            <img src="images/foto2.jpeg" alt="Memory 2">
+            <div class="caption">us being us</div>
+        </div>
+
+        <div class="polaroid">
+            <div class="tape"></div>
+            <img src="images/foto3.jpeg" alt="Memory 3">
+            <div class="caption">little adventures</div>
+        </div>
+
+        <div class="polaroid">
+            <div class="tape"></div>
+            <img src="images/foto4.jpeg" alt="Memory 4">
+            <div class="caption">one for the album</div>
+        </div>
+
+        <div class="polaroid">
+            <div class="tape"></div>
+            <img src="images/foto5.jpeg" alt="Memory 5">
+            <div class="caption">good old times</div>
+        </div>
+
+        <div class="polaroid">
+            <div class="tape"></div>
+            <img src="images/foto6.jpeg" alt="Memory 6">
+            <div class="caption">always a memory</div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 18 THINGS -->
+
+<section id="things">
+
+    <p class="section-label">A little birthday collection</p>
+
+    <h2 class="section-title">18 Things About You</h2>
+
+    <p class="section-description">
+        Eighteen little reminders of how wonderful
+        it is to have you around.
+    </p>
+
+    <div class="things-grid">
+
+        <div class="thing"><span>01</span><p>Your laugh</p></div>
+        <div class="thing"><span>02</span><p>Your kindness</p></div>
+        <div class="thing"><span>03</span><p>Your personality</p></div>
+        <div class="thing"><span>04</span><p>Your random stories</p></div>
+        <div class="thing"><span>05</span><p>Your sense of humor</p></div>
+        <div class="thing"><span>06</span><p>Your little habits</p></div>
+        <div class="thing"><span>07</span><p>Your energy</p></div>
+        <div class="thing"><span>08</span><p>Your friendship</p></div>
+        <div class="thing"><span>09</span><p>Your honesty</p></div>
+        <div class="thing"><span>10</span><p>Your courage</p></div>
+        <div class="thing"><span>11</span><p>Your smile</p></div>
+        <div class="thing"><span>12</span><p>Your uniqueness</p></div>
+        <div class="thing"><span>13</span><p>Your little dreams</p></div>
+        <div class="thing"><span>14</span><p>Your determination</p></div>
+        <div class="thing"><span>15</span><p>Your beautiful heart</p></div>
+        <div class="thing"><span>16</span><p>Your silly moments</p></div>
+        <div class="thing"><span>17</span><p>Your existence</p></div>
+        <div class="thing"><span>18</span><p>Simply being YOU ♡</p></div>
+
+    </div>
+
+</section>
+
+<!-- BILLY SECTION -->
+
+<section id="billy">
+
+    <p class="section-label">An extremely important announcement</p>
+
+    <h2 class="section-title">And now... BILLY?!</h2>
+
+    <p class="section-description">
+        Because apparently, turning eighteen also means
+        we need to discuss someone's favorite person.
+    </p>
+
+    <div class="billy-card">
+
+        <h3>Dear Talitha & Billy,</h3>
+
+        <p>
+            BREAKING NEWS! 🚨<br>
+            A certain girl has officially entered her
+            eighteenth year, but somehow her attention
+            is still occupied by one particular boy
+            from class XII-8.
+        </p>
+
+        <div class="billy-joke">
+            Billy, are you aware of your responsibilities?
+        </div>
+
+        <p>
+            Billy XII-8, if you're reading this,
+            please know that your name has officially
+            become part of a birthday website.
+            That's quite an achievement, honestly.
+        </p>
+
+        <div class="divider"></div>
+
+        <h3>A Special Birthday Pantun</h3>
+
+        <div class="poem">
+            Pergi ke pasar membeli ketan,<br>
+            Pulangnya mampir membeli jamu.<br>
+            Talitha sekarang delapan belas tahun,<br>
+            Billy tetap jadi nomor satu. ♡
+            <br><br>
+
+            Bunga melati di tepi taman,<br>
+            Warnanya indah terkena cahaya.<br>
+            Kalau Billy cuma jadi teman,<br>
+            Semoga segera berubah statusnya. HAHAHA!
+        </div>
+
+        <p style="margin-top:30px;">
+            Anyway, may your eighteenth year be full
+            of happiness, good memories, and perhaps
+            a little bit of Billy too.
+        </p>
+
+        <div class="billy-joke">
+            #TeamTalithaAndBilly (maybe?)
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section id="letter">
+
+    <p class="section-label">A letter from the heart</p>
+
+    <h2 class="section-title">A Little Birthday Letter</h2>
+
+    <p class="section-description">
+        Some things are better written down.
+    </p>
+
+    <div class="letter-paper">
+
+        <h3>Dear Talitha, ♡</h3>
+
+        <p>
+            Happy 18th birthday, Talitha Adiba Raina!
+        </p>
+
+        <p>
+            It's crazy to think that you're officially
+            entering a new chapter of your life.
+            Eighteen years of growing, learning,
+            making memories, and becoming the person
+            you are today.
+        </p>
+
+        <p>
+            I hope this new chapter brings you countless
+            reasons to smile. I hope you get opportunities
+            that excite you, friendships that feel like home,
+            and experiences that remind you how beautiful
+            life can be.
+        </p>
+
+        <p>
+            Don't be too hard on yourself. You don't need
+            to have everything figured out just because
+            you're eighteen. Take your time, make mistakes,
+            learn new things, and enjoy every little moment.
+        </p>
+
+        <p>
+            And please, never stop being your silly,
+            funny, wonderful self. The world needs more
+            people who can make ordinary days feel special.
+        </p>
+
+        <p>
+            Also, may your wishes come true.
+            Including the ones involving a certain
+            boy named Billy. HAHAHA.
+        </p>
+
+        <p>
+            Thank you for being my friend.
+            I'm genuinely grateful for all the memories
+            we've made, and I hope there are many more
+            waiting for us.
+        </p>
+
+        <p>
+            Here's to eighteen. Here's to you.
+            And here's to all the beautiful things
+            that haven't happened yet.
+        </p>
+
+        <div class="signature">
+            With lots of love,<br>
+            Your friend ♡
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>For Talitha ♡</h2>
+
+    <p>
+        EIGHTEEN LOOKS LIKE A BEAUTIFUL BEGINNING.
+    </p>
+
+    <br>
+
+    <p>
+        Made with love, memories, and a little bit of chaos.
+    </p>
+
+    <p style="margin-top:15px;">
+        © A little birthday corner of the internet
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT: FLOATING HEARTS -->
+
+<script>
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+    heart.innerHTML = "♡";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 6000);
+}
+
+document.addEventListener("click", function(event) {
+    if (event.target.closest(".open-btn")) {
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createHeart, i * 100);
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>
